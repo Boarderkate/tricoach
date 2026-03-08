@@ -56,7 +56,11 @@ export default function RegisterScreen() {
       router.replace('/');
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : "Erreur lors de l'inscription";
-      Alert.alert(STRINGS.errorTitle, message);
+      if (Platform.OS === 'web') {
+        window.alert(`${STRINGS.errorTitle}: ${message}`);
+      } else {
+        Alert.alert(STRINGS.errorTitle, message);
+      }
     } finally {
       setLoading(false);
     }

@@ -41,8 +41,13 @@ export default function LoginScreen() {
     try {
       await signIn(email, password);
       router.replace('/');
-    } catch {
-      Alert.alert(STRINGS.errorTitle, STRINGS.errorMessage);
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : STRINGS.errorMessage;
+      if (Platform.OS === 'web') {
+        window.alert(`${STRINGS.errorTitle}: ${message}`);
+      } else {
+        Alert.alert(STRINGS.errorTitle, message);
+      }
     } finally {
       setLoading(false);
     }

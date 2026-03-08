@@ -16,9 +16,8 @@ import {
 import { useRouter } from 'expo-router';
 import { Filter } from 'lucide-react-native';
 import { useAuth } from '../../../src/hooks/useAuth';
-import { useAssignedWorkouts } from '../../../src/hooks/useAssignedWorkouts';
-import { useRaceGoals } from '../../../src/hooks/useRaceGoals';
-import { useMarkWorkoutCompleted } from '../../../src/hooks/useMarkWorkoutCompleted';
+import { useAssignedWorkouts, useMarkWorkoutCompleted } from '../../../src/hooks/useWorkouts';
+import { useRaceGoals } from '../../../src/hooks/useAthletes';
 import { useUIStore } from '../../../src/stores/uiStore';
 
 if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental) {
@@ -431,7 +430,7 @@ function ListView({ workouts, raceGoals, isDark }: ListViewProps) {
 
   const handleMarkCompleted = useCallback(
     (workoutId: string, rpe: number, feedback: string) => {
-      markCompleted.mutate({ workoutId, rpe, feedback });
+      markCompleted.mutate({ id: workoutId, feedback: { rpe, athlete_feedback: feedback } });
     },
     [markCompleted],
   );
